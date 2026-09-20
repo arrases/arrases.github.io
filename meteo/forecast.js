@@ -278,8 +278,11 @@ const Sources = {
     "openweathermap3": "https://api.openweathermap.org/data/2.5/forecast?lat=#&lon=#&lang=es&units=metric&APPID=e3993f2ed6f2dd3b82764b0fc55d3f2c",
     "tomorrow.io": "https://api.tomorrow.io/v4/weather/forecast?location=#,#&timesteps=1m,1h,1d&units=metric&apikey=adsRpJYHZQlvE6nrSQ14AUDqvOUb7qnH&fields=temperature,humidity,pressureSeaLevel,cloudCover,precipitationProbability,precipitationIntensity,uvIndex,windSpeed,windDirection,visibility,weatherCode",
     "open-meteo-16": "https://api.open-meteo.com/v1/forecast?latitude=#&longitude=#&hourly=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation_probability,precipitation,weather_code,surface_pressure,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index&timeformat=unixtime&timezone=auto&forecast_days=16",
+    "open-meteo-15-ECMWF": "https://api.open-meteo.com/v1/forecast?latitude=#&longitude=#&hourly=temperature_2m,apparent_temperature,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,cape,relative_humidity_2m,precipitation,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index&models=ecmwf_ifs&timeformat=unixtime&timezone=auto&forecast_days=15",
     "open-meteo-ARO": "https://api.open-meteo.com/v1/forecast?latitude=#&longitude=#&hourly=temperature_2m,apparent_temperature,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,cape,relative_humidity_2m,precipitation,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index&models=arome_seamless&timeformat=unixtime",
     "open-meteo-ARP": "https://api.open-meteo.com/v1/forecast?latitude=#&longitude=#&hourly=temperature_2m,apparent_temperature,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,cape,relative_humidity_2m,precipitation,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index&models=arpege_seamless&timeformat=unixtime",
+    "open-meteo-METFRA": "https://api.open-meteo.com/v1/forecast?latitude=#&longitude=#&hourly=temperature_2m,apparent_temperature,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,cape,relative_humidity_2m,precipitation,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index&models=meteofrance_seamless&timeformat=unixtime&timezone=auto&forecast_days=4",
+    "open-meteo-ENSAMBLE": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=#&longitude=#&hourly=temperature_2m,apparent_temperature,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,cape,relative_humidity_2m,precipitation,weather_code,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index&timeformat=unixtime&timezone=auto&forecast_days=15&models=google_weathernext2_ensemble_mean",
     "weatherapi": "https://api.weatherapi.com/v1/forecast.json?key=f9de2d4cfae94cb5860165306251312&q=#,#&days=14&aqi=yes&alerts=yes",
     "7timer": "https://www.7timer.info/bin/api.pl?lat=#&lon=#&product=meteo&output=json",
     //"openweathermap": "https://api.openweathermap.org/data/2.5/onecall?lat=#&lon=#&lang=es&cnt=1&units=metric&APPID=e3993f2ed6f2dd3b82764b0fc55d3f2c",
@@ -335,7 +338,7 @@ const openMeteoConverter = (data) => {
     for (var i = 0; i < d.time.length; i++) {
         var m = {};
         m.fech = new Date(normalizar(d.time, i) * 1000);
-        m.temp = normalizar(d.apparent_temperature, i, 1);
+        m.temp = normalizar(d.apparent_temperature, i, 1) || normalizar(d.temperature_2m, i, 1);
         m.nubo = normalizar(d.cloud_cover, i);
         m.nuba = normalizar(d.cloud_cover_low, i);
         m.nume = normalizar(d.cloud_cover_mid, i);
@@ -359,6 +362,9 @@ var Converters = {
     "open-meteo-16": openMeteoConverter,
     "open-meteo-ARO": openMeteoConverter,
     "open-meteo-ARP": openMeteoConverter,
+    "open-meteo-15-ECMWF": openMeteoConverter,
+    "open-meteo-METFRA": openMeteoConverter,
+    "open-meteo-ENSAMBLE": openMeteoConverter,
     "wunderground": function (data) {
         var r = [];
         data = data.hourly_forecast;
