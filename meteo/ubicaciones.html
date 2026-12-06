@@ -77,6 +77,10 @@
             body > * { max-width: 70%; }
             section { padding: 1rem; }
         }
+
+        .apagado {
+            text-decoration: line-through;
+        }
     </style>
 </head>
 <body>
@@ -84,6 +88,7 @@
         <h1>Ubicaciones</h1>
         <ul id="ubicaciones"></ul>
         <nav>
+            <button onclick="interruptor()">on/off</button>
             <button onclick="borrar()">borrar</button>
             <button onclick="mover(true)">subir</button>
             <button onclick="mover(false)">bajar</button>
@@ -109,6 +114,7 @@
     <script src="jquery-3.1.1.min.js"></script>
     <script>
         const STORAGEKEY = "almiji.locations";
+        const cl_off = "apagado";
         let id = 0;
         document.querySelector('#buscar').addEventListener('keydown', (event) => {
             if (event.key === 'Enter') {
@@ -129,6 +135,7 @@
             const idt = `ckbx-${Math.floor(Math.random() * 26) + Date.now()}${id++}`;
             return $("<li>")
                 .data(data)
+                .toggleClass(cl_off, data.d === true)
                 .append($(`<input type="checkbox" id="${idt}">`))
                 .append(
                     $(`<label for="${idt}">`)
@@ -236,6 +243,17 @@
                 mostrarMensaje("error", `Error al obtener elevación de ${coords}`, err, true);
                 return null;
             }
+        }
+
+        function interruptor() {
+            for (const $elem of elegidos()) {
+                $elem.toggleClass(cl_off);
+                delete $elem.data().d;
+                if ($elem.hasClass(cl_off)) {
+                    $elem.data().d = true;
+                }
+            }
+            guardarUbicaciones();
         }
 
         function borrar() {
@@ -351,5 +369,4 @@
         }
     </script>
 </body>
-
 </html>

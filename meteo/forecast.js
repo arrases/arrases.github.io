@@ -574,6 +574,9 @@ function newSpan (contenido, clase) {
     localizaciones = localizaciones.concat(JSON.parse(localStorage.getItem("almiji.locations") || "[]"));
 
     function addLocalizacion (loc) {
+        if (loc.d) {
+            return;
+        }
         $("main").append(
             $('<div class="ubicacion">').append(
                 $("<a>")
